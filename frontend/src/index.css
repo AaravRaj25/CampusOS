@@ -1,0 +1,143 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --background: 0 0% 100%;
+    --foreground: 240 10% 12%;
+
+    --card: 0 0% 100%;
+    --card-foreground: 240 10% 12%;
+
+    --popover: 0 0% 100%;
+    --popover-foreground: 240 10% 12%;
+
+    --primary: 243 75% 59%;
+    --primary-foreground: 0 0% 100%;
+
+    --secondary: 240 5% 96%;
+    --secondary-foreground: 240 10% 12%;
+
+    --muted: 240 5% 96%;
+    --muted-foreground: 240 4% 46%;
+
+    --accent: 240 5% 94%;
+    --accent-foreground: 240 10% 12%;
+
+    --destructive: 0 72% 51%;
+    --destructive-foreground: 0 0% 100%;
+
+    --success: 142 71% 35%;
+    --success-foreground: 0 0% 100%;
+
+    --border: 240 6% 90%;
+    --input: 240 6% 88%;
+    --ring: 243 75% 59%;
+
+    --sidebar: 240 8% 98%;
+    --sidebar-foreground: 240 6% 30%;
+    --sidebar-border: 240 6% 90%;
+    --sidebar-accent: 240 5% 93%;
+
+    --radius: 0.625rem;
+  }
+
+  .dark {
+    --background: 240 10% 6%;
+    --foreground: 240 10% 92%;
+
+    --card: 240 9% 8%;
+    --card-foreground: 240 10% 92%;
+
+    --popover: 240 9% 8%;
+    --popover-foreground: 240 10% 92%;
+
+    --primary: 243 82% 68%;
+    --primary-foreground: 240 10% 6%;
+
+    --secondary: 240 6% 14%;
+    --secondary-foreground: 240 10% 92%;
+
+    --muted: 240 6% 14%;
+    --muted-foreground: 240 5% 60%;
+
+    --accent: 240 6% 16%;
+    --accent-foreground: 240 10% 92%;
+
+    --destructive: 0 63% 56%;
+    --destructive-foreground: 0 0% 100%;
+
+    --success: 142 60% 45%;
+    --success-foreground: 0 0% 100%;
+
+    --border: 240 6% 16%;
+    --input: 240 6% 18%;
+    --ring: 243 82% 68%;
+
+    --sidebar: 240 10% 7%;
+    --sidebar-foreground: 240 5% 75%;
+    --sidebar-border: 240 6% 15%;
+    --sidebar-accent: 240 6% 13%;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  html {
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+  }
+
+  body {
+    @apply bg-background text-foreground;
+    font-feature-settings:
+      "cv02",
+      "cv03",
+      "cv04",
+      "cv11";
+  }
+
+  ::selection {
+    @apply bg-primary/20;
+  }
+
+  /* Thin, unobtrusive scrollbars in the Linear/Notion style */
+  ::-webkit-scrollbar {
+    width: 10px;
+    height: 10px;
+  }
+  ::-webkit-scrollbar-track {
+    background: transparent;
+  }
+  ::-webkit-scrollbar-thumb {
+    @apply bg-border;
+    border-radius: 999px;
+    border: 2px solid transparent;
+    background-clip: content-box;
+  }
+  ::-webkit-scrollbar-thumb:hover {
+    @apply bg-muted-foreground/40;
+    border: 2px solid transparent;
+    background-clip: content-box;
+  }
+
+  :focus-visible {
+    outline: 2px solid hsl(var(--ring));
+    outline-offset: 2px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}

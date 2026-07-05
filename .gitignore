@@ -1,0 +1,29 @@
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+venv/
+.venv/
+
+# Env
+.env
+!.env.example
+
+# Node / frontend (added Day 2)
+node_modules/
+.next/
+out/
+
+# OS / editor
+.DS_Store
+.vscode/
+.idea/
+
+# Docker
+*.log
+
+# Document ingestion pipeline runtime data
+backend/storage/documents/*
+!backend/storage/documents/.gitkeep
+backend/storage/vector_store/*
+!backend/storage/vector_store/.gitkeep
